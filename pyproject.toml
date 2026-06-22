@@ -1,0 +1,50 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.backends.legacy:build"
+
+[project]
+name = "plex-agent"
+version = "3.1.0"
+description = "Universal LLM agent — runs on any hardware from 1B CPU models to 70B GPU beasts"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.11"
+dependencies = [
+    "httpx>=0.27",
+    "duckduckgo-search>=6.0",
+    "beautifulsoup4>=4.12",
+    "colorama>=0.4",
+    "python-dotenv>=1.0",
+    "pydantic>=2.0",
+    "psutil>=5.9",
+]
+
+[project.optional-dependencies]
+openai     = ["openai>=1.0"]
+anthropic  = ["anthropic>=0.30"]
+google     = ["google-generativeai>=0.7"]
+embeddings = ["sentence-transformers>=3.0"]
+all = [
+    "openai>=1.0",
+    "anthropic>=0.30",
+    "google-generativeai>=0.7",
+    "sentence-transformers>=3.0",
+]
+
+[project.scripts]
+plex = "plex.cli.main:main"
+
+[project.urls]
+Repository = "https://github.com/plex-agent/plex"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["plex*"]
+
+[tool.setuptools.package-data]
+"plex" = ["configs/*.json"]
+
+[tool.mcp]
+name = "plex-agent"
+description = "Universal LLM agent with CPU/GPU support, persistent memory, and autonomous code generation"
+version = "3.1.0"

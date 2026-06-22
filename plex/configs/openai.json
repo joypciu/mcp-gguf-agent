@@ -1,0 +1,11 @@
+{
+  "name": "OpenAI GPT-4o",
+  "provider": "openai",
+  "model": "gpt-4o",
+  "provider_kwargs": {
+    "api_key": "${OPENAI_API_KEY}"
+  },
+  "max_tokens": 4096,
+  "temperature": 0.4,
+  "default_mode": "auto"
+}

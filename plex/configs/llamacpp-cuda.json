@@ -1,0 +1,14 @@
+{
+  "name": "Local llama.cpp (CUDA)",
+  "provider": "llama.cpp",
+  "model": "LFM2.5-8B-A1B-Uncensored-Gaston-Q8_0",
+  "provider_kwargs": {
+    "model_path": "P:\\LFM2.5-8B-A1B-Uncensored-Gaston-Q8_0.gguf",
+    "llama_bin": "P:\\llama cpp\\llama-b9534-bin-win-cuda-13.3-x64\\llama-cli.exe",
+    "ngl": 99,
+    "ctx": 8192
+  },
+  "max_tokens": 4096,
+  "temperature": 0.4,
+  "default_mode": "auto"
+}

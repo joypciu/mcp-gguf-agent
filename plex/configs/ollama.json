@@ -1,0 +1,11 @@
+{
+  "name": "Ollama Local",
+  "provider": "ollama",
+  "model": "llama3",
+  "provider_kwargs": {
+    "base_url": "http://localhost:11434"
+  },
+  "max_tokens": 4096,
+  "temperature": 0.4,
+  "default_mode": "auto"
+}

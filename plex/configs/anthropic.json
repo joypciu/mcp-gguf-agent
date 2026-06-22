@@ -1,0 +1,11 @@
+{
+  "name": "Anthropic Claude",
+  "provider": "anthropic",
+  "model": "claude-3-5-sonnet-20241022",
+  "provider_kwargs": {
+    "api_key": "${ANTHROPIC_API_KEY}"
+  },
+  "max_tokens": 4096,
+  "temperature": 0.4,
+  "default_mode": "auto"
+}

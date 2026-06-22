@@ -1,0 +1,13 @@
+{
+  "backend": {
+    "type": "llama.cpp",
+    "llama_bin": "P:\\llama cpp\\llama-b9534-bin-win-cuda-13.3-x64\\llama-cli.exe",
+    "model_path": "P:\\gguf models\\LFM2.5-8B-A1B-Uncensored-Gaston-Q8_0.gguf",
+    "ngl": 99,
+    "ctx": 8192
+  },
+  "memory_db": "agent_memory.db",
+  "working_dir": "workspace",
+  "max_workers": 4,
+  "searxng_url": ""
+}

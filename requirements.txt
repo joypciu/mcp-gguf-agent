@@ -1,0 +1,24 @@
+# MCP Universal LLM Agent Server
+# Requirements for P:\mcp_gguf_agent
+
+# MCP SDK
+mcp>=1.6.0
+
+# LLM Backends
+openai>=1.30.0
+httpx>=0.27.0
+
+# Web Search
+duckduckgo-search>=7.0.0
+beautifulsoup4>=4.12.0
+
+# Async / Parallel
+asyncio-subprocess>=0.1.0
+
+# Utilities
+colorama>=0.4.6
+python-dotenv>=1.0.0
+pydantic>=2.7.0
+
+# Optional: for advanced crawling
+# crawl4ai>=0.4.0  # uncomment if needed

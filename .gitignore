@@ -1,0 +1,54 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+.venv
+
+# Environment & secrets
+.env
+.env.local
+
+# Databases & memory
+*.db
+*.sqlite
+*.sqlite3
+agent_memory.db
+
+# Logs
+*.log
+logs/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+test-results/
+
+# Build
+build/
+dist/
+*.egg-info/
+
+# Workspace
+workspace/
+autonomous_builds/
+*.gguf
+
+# PyInstaller
+*.spec
