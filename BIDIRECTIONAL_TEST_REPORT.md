@@ -165,14 +165,14 @@ Final Polished Output
 ## Files
 
 ```
-P:\mcp_gguf_agent\tests\test_bidirectional.py   <-- Run this
-P:\mcp_gguf_agent\tests\debug_generate.py         <-- Debug raw output
+tests\test_bidirectional.py   <-- Run this
+tests\debug_generate.py         <-- Debug raw output
 ```
 
 ## Run It Yourself
 
 ```powershell
-cd P:\mcp_gguf_agent
+cd mcp_gguf_agent
 
 # Test 1: Code refinement
 venv\Scripts\python.exe tests\test_bidirectional.py --test 1

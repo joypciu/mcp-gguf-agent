@@ -23,7 +23,7 @@
 ### Step-by-Step
 
 ```bash
-cd P:\mcp_gguf_agent
+cd mcp_gguf_agent
 
 # Editable install (recommended — lets you edit plex/ directly)
 pip install -e .
@@ -48,8 +48,8 @@ python -c "from plex import PlexEngine, AutonomousBuilder, SwarmOrchestrator; pr
 ```bash
 python -m plex \
   --provider llama.cpp \
-  --model-path "P:\LFM2.5-8B-A1B-Uncensored-Gaston-Q8_0.gguf" \
-  --llama-bin "P:\llama cpp\llama-b9534-bin-win-cuda-13.3-x64\llama-cli.exe" \
+  --model-path "C:\models\your-model.gguf" \
+  --llama-bin "C:\tools\llama.cpp\llama-cli.exe" \
   --prompt "Write a Python function that calculates Fibonacci numbers"
 ```
 
@@ -58,8 +58,8 @@ python -m plex \
 ```bash
 python -m plex \
   --provider llama.cpp \
-  --model-path "P:\your-1b-model.gguf" \
-  --llama-bin "P:\llama cpp\llama-cli.exe" \
+  --model-path "C:\models\your-1b-model.gguf" \
+  --llama-bin "C:\tools\llama.cpp\llama-cli.exe" \
   --no-mmap \
   --prompt "Write a hello world script"
 ```
@@ -107,8 +107,8 @@ plex> exit
 {
   "provider": "llama.cpp",
   "provider_kwargs": {
-    "model_path": "P:\\LFM2.5-8B-A1B-Uncensored-Gaston-Q8_0.gguf",
-    "llama_bin": "P:\\llama cpp\\llama-b9534-bin-win-cuda-13.3-x64\\llama-cli.exe",
+    "model_path": "C:\\models\\your-model.gguf",
+    "llama_bin": "C:\\tools\\llama.cpp\\llama-cli.exe",
     "ngl": 99,
     "use_server": true,
     "server_port": 8081
@@ -132,8 +132,8 @@ Add `--no-mmap` to disable memory-mapping and load fully from file. mmap is on b
 
 ```bash
 python -m plex --provider llama.cpp \
-  --model-path "P:\tinyllama-1.1b-q4_k_m.gguf" \
-  --llama-bin "P:\llama cpp\llama-cli.exe" \
+  --model-path "C:\models\tinyllama-1.1b-q4_k_m.gguf" \
+  --llama-bin "C:\tools\llama.cpp\llama-cli.exe" \
   --no-mmap \
   --prompt "Hello"
 ```
@@ -207,8 +207,8 @@ from plex.memory import PlexMemory
 from pathlib import Path
 
 provider = LlamaCppProvider(
-    model_path=r"P:\your-model.gguf",
-    llama_bin=r"P:\llama cpp\llama-cli.exe",
+    model_path=r"C:\models\your-model.gguf",
+    llama_bin=r"C:\tools\llama.cpp\llama-cli.exe",
     ngl=99, use_server=True, server_port=8081,
 )
 memory = PlexMemory("plex_memory.db")
@@ -341,7 +341,7 @@ python -c "from plex.providers import list_providers; print(list_providers())"
 
 Check that `llama-server.exe` (not just `llama-cli.exe`) exists in your llama.cpp bin directory:
 ```bash
-dir "P:\llama cpp\llama-b9534-bin-win-cuda-13.3-x64\llama-server.exe"
+dir "C:\tools\llama.cpp\llama-server.exe"
 ```
 If missing, download a complete llama.cpp release package.
 
@@ -387,7 +387,7 @@ Add exclusion: Windows Security → Virus & threat protection → Exclusions →
 ### `ModuleNotFoundError: No module named 'plex'`
 
 ```bash
-cd P:\mcp_gguf_agent
+cd mcp_gguf_agent
 pip install -e .
 # or run from the project root
 python -m plex --help

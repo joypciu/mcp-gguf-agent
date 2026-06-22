@@ -2,8 +2,8 @@
 
 > **Date:** 2026-06-06
 > **Version:** 3.1.0
-> **Working Directory:** `P:\mcp_gguf_agent`
-> **Model tested:** `LFM2.5-8B-A1B-Uncensored-Gaston-Q8_0.gguf` (8.38 GiB, Q8_0)
+> **Working Directory:** project root
+> **Model tested:** a local 8B Q8_0 GGUF (example: `<your-model>.gguf`)
 > **Hardware:** RTX 5070 Ti (16 GB VRAM, CUDA 13.3)
 
 ---
@@ -148,7 +148,7 @@ Blocking inter-agent call. Sends `QUESTION`, registers `_ReplyWaiter`, blocks on
 ## 5. File Map
 
 ```
-P:\mcp_gguf_agent\
+mcp_gguf_agent\
 │
 ├── plex\                              # Main package
 │   ├── __init__.py                    # PlexEngine, create_provider, ModelProfile, PlexMemory,
@@ -227,7 +227,7 @@ If you are an LLM or developer resuming this project, read this section first.
 ### Running the current tests
 
 ```powershell
-cd P:\mcp_gguf_agent
+cd mcp_gguf_agent
 
 # Verify all imports
 python -c "from plex import PlexEngine, AutonomousBuilder, SwarmOrchestrator, PlexMemory, ModelProfile; print('OK')"
@@ -255,7 +255,7 @@ python test_real_ui_build2.py
 - `has_thinking=True` in its `ModelProfile` → thinking suppression prompt injected
 - Temperature: 0.15 for code, 0.4 for research
 - Context: 8192 safe; don't go above without testing
-- llama-server build: `llama-b9534-bin-win-cuda-13.3-x64`
+- llama-server build: a CUDA-enabled llama.cpp server build for your GPU
 
 **1B/2B models (CPU path):**
 - `ModelProfile` auto-sets compact prompts, fewer threads, smaller batch

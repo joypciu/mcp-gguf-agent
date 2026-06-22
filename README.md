@@ -40,7 +40,7 @@ Two real autonomous builds completed using **LFM2.5-8B local GGUF** (no cloud AP
 ### 1. Install
 
 ```bash
-cd P:\mcp_gguf_agent
+cd mcp_gguf_agent
 pip install -e .
 # or without editable install:
 pip install -r requirements.txt
@@ -51,14 +51,14 @@ pip install -r requirements.txt
 ```bash
 # Local llama.cpp (GPU)
 python -m plex --provider llama.cpp \
-  --model-path "P:\your-model.gguf" \
-  --llama-bin "P:\llama cpp\llama-cli.exe" \
+  --model-path "C:\models\your-model.gguf" \
+  --llama-bin "C:\tools\llama.cpp\llama-cli.exe" \
   --prompt "Write a Python web scraper"
 
 # Local llama.cpp (CPU / SSD / HDD — no GPU needed)
 python -m plex --provider llama.cpp \
-  --model-path "P:\your-1b-model.gguf" \
-  --llama-bin "P:\llama cpp\llama-cli.exe" \
+  --model-path "C:\models\your-1b-model.gguf" \
+  --llama-bin "C:\tools\llama.cpp\llama-cli.exe" \
   --no-mmap \
   --prompt "Hello world"
 
@@ -76,8 +76,8 @@ python -m plex --provider ollama --model llama3 --prompt "Explain quantum comput
 
 ```bash
 python -m plex --provider llama.cpp \
-  --model-path "P:\your-model.gguf" \
-  --llama-bin "P:\llama cpp\llama-cli.exe" \
+  --model-path "C:\models\your-model.gguf" \
+  --llama-bin "C:\tools\llama.cpp\llama-cli.exe" \
   --mode build \
   --prompt "Build a tkinter calculator with history and dark mode"
 ```
@@ -86,8 +86,8 @@ python -m plex --provider llama.cpp \
 
 ```bash
 python -m plex --provider llama.cpp \
-  --model-path "P:\your-model.gguf" \
-  --llama-bin "P:\llama cpp\llama-cli.exe" \
+  --model-path "C:\models\your-model.gguf" \
+  --llama-bin "C:\tools\llama.cpp\llama-cli.exe" \
   --mode swarm \
   --parallel-slots 2 \
   --prompt "Design and implement a REST API with auth, rate limiting, and tests"
@@ -192,7 +192,7 @@ Plex works on any hardware. `ModelProfile` auto-detects model size from the file
 ## File Structure
 
 ```
-P:\mcp_gguf_agent\
+mcp_gguf_agent\
 ├── plex\
 │   ├── __init__.py              # PlexEngine, create_provider, ModelProfile, etc.
 │   ├── __main__.py              # python -m plex entry point
@@ -232,8 +232,8 @@ from pathlib import Path
 
 # Provider — auto-tunes for model size
 provider = LlamaCppProvider(
-    model_path=r"P:\your-model.gguf",
-    llama_bin=r"P:\llama cpp\llama-cli.exe",
+    model_path=r"C:\models\your-model.gguf",
+    llama_bin=r"C:\tools\llama.cpp\llama-cli.exe",
     ngl=99,           # GPU layers (0 = CPU only)
     use_server=True,  # recommended
     server_port=8081,
@@ -302,14 +302,14 @@ Tested with **LFM2.5-8B Q8_0** on **RTX 5070 Ti (16GB VRAM)**:
 
 ## Local AI Agents Integration
 
-Plex participates in the `P:\local_ai_agents` unified workspace alongside jclaw and localcoder.
+Plex participates in the `local_ai_agents` unified workspace alongside jclaw and localcoder. Place this repo next to the other workspace projects and run orchestrators from the workspace root.
 
 - Standalone real-server test: [`test_plex_standalone.py`](test_plex_standalone.py)
-- Shared orchestration (run from `P:\local_ai_agents`): `python orchestrate_build_robust.py`
-- Shared model registry: `P:/local_ai_agents/.shared_model_registry.json`
-- Easy launchers (no terminal expertise needed):
-  - GUI: `python P:\local_ai_agents\launcher_gui.py` → click **Plex TUI**
-  - CLI: `python P:\local_ai_agents\launcher_cli.py tool plex-tui`
+- Shared orchestration: `python orchestrate_build_robust.py`
+- Shared model registry: `../.shared_model_registry.json`
+- Easy launchers (run from the workspace root):
+  - GUI: `python launcher_gui.py` → click **Plex TUI**
+  - CLI: `python launcher_cli.py tool plex-tui`
 
 ## License
 
