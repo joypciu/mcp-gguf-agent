@@ -307,6 +307,9 @@ Plex participates in the `P:\local_ai_agents` unified workspace alongside jclaw 
 - Standalone real-server test: [`test_plex_standalone.py`](test_plex_standalone.py)
 - Shared orchestration (run from `P:\local_ai_agents`): `python orchestrate_build_robust.py`
 - Shared model registry: `P:/local_ai_agents/.shared_model_registry.json`
+- Easy launchers (no terminal expertise needed):
+  - GUI: `python P:\local_ai_agents\launcher_gui.py` → click **Plex TUI**
+  - CLI: `python P:\local_ai_agents\launcher_cli.py tool plex-tui`
 
 ## License
 
