@@ -632,8 +632,19 @@ class OpenAIProvider(BaseProvider):
         )
         self._context_length = 128000 if "gpt-4" in model else 16384
 
+    _VALID_KWARGS = frozenset({
+        "max_tokens", "temperature", "top_p", "frequency_penalty",
+        "presence_penalty", "stop", "stream", "n", "logprobs",
+        "top_logprobs", "response_format", "seed", "tools",
+        "tool_choice", "user", "timeout",
+    })
+
+    def _clean_kwargs(self, kwargs: Dict[str, Any]) -> Dict[str, Any]:
+        return {k: v for k, v in kwargs.items() if k in self._VALID_KWARGS}
+
     def generate(self, prompt: str, max_tokens: int = 1024, temperature: float = 0.7,
                  stop: Optional[List[str]] = None, **kwargs) -> str:
+        kwargs = self._clean_kwargs(kwargs)
         resp = self.client.chat.completions.create(
             model=self.model,
             messages=[{"role": "user", "content": prompt}],
@@ -644,6 +655,7 @@ class OpenAIProvider(BaseProvider):
 
     def chat(self, messages: List[Dict[str, str]], max_tokens: int = 1024,
              temperature: float = 0.7, **kwargs) -> str:
+        kwargs = self._clean_kwargs(kwargs)
         resp = self.client.chat.completions.create(
             model=self.model, messages=messages,
             max_tokens=max_tokens, temperature=temperature, **kwargs,
@@ -652,10 +664,12 @@ class OpenAIProvider(BaseProvider):
 
     def stream(self, prompt: str, max_tokens: int = 1024, temperature: float = 0.7,
                **kwargs) -> Generator[str, None, None]:
+        kwargs = self._clean_kwargs(kwargs)
         stream = self.client.chat.completions.create(
             model=self.model,
             messages=[{"role": "user", "content": prompt}],
             max_tokens=max_tokens, temperature=temperature, stream=True,
+            **kwargs,
         )
         for chunk in stream:
             delta = chunk.choices[0].delta.content
