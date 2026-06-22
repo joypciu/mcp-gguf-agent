@@ -300,6 +300,14 @@ Tested with **LFM2.5-8B Q8_0** on **RTX 5070 Ti (16GB VRAM)**:
 
 ---
 
+## Local AI Agents Integration
+
+Plex participates in the `P:\local_ai_agents` unified workspace alongside jclaw and localcoder.
+
+- Standalone real-server test: [`test_plex_standalone.py`](test_plex_standalone.py)
+- Shared orchestration (run from `P:\local_ai_agents`): `python orchestrate_build_robust.py`
+- Shared model registry: `P:/local_ai_agents/.shared_model_registry.json`
+
 ## License
 
 MIT. Built for the future of local AI.
