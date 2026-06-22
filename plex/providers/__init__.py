@@ -642,6 +642,17 @@ class OpenAIProvider(BaseProvider):
     def _clean_kwargs(self, kwargs: Dict[str, Any]) -> Dict[str, Any]:
         return {k: v for k, v in kwargs.items() if k in self._VALID_KWARGS}
 
+    def _legacy_completion(self, prompt: str, max_tokens: int, temperature: float,
+                            stop: Optional[List[str]] = None) -> str:
+        resp = self.client.completions.create(
+            model=self.model,
+            prompt=prompt,
+            max_tokens=max_tokens,
+            temperature=temperature,
+            stop=stop,
+        )
+        return resp.choices[0].text or ""
+
     def generate(self, prompt: str, max_tokens: int = 1024, temperature: float = 0.7,
                  stop: Optional[List[str]] = None, **kwargs) -> str:
         kwargs = self._clean_kwargs(kwargs)
@@ -651,7 +662,15 @@ class OpenAIProvider(BaseProvider):
             max_tokens=max_tokens, temperature=temperature,
             stop=stop, **kwargs,
         )
-        return resp.choices[0].message.content or ""
+        text = resp.choices[0].message.content or ""
+        # Some local models (e.g. Qwopus/Qwen3.5) return empty chat content;
+        # fallback to the legacy /v1/completions endpoint.
+        if not text.strip():
+            try:
+                text = self._legacy_completion(prompt, max_tokens, temperature, stop)
+            except Exception:
+                pass
+        return text
 
     def chat(self, messages: List[Dict[str, str]], max_tokens: int = 1024,
              temperature: float = 0.7, **kwargs) -> str:
@@ -660,7 +679,14 @@ class OpenAIProvider(BaseProvider):
             model=self.model, messages=messages,
             max_tokens=max_tokens, temperature=temperature, **kwargs,
         )
-        return resp.choices[0].message.content or ""
+        text = resp.choices[0].message.content or ""
+        if not text.strip():
+            try:
+                prompt = "\n".join(f"{m.get('role', 'user')}: {m.get('content', '')}" for m in messages)
+                text = self._legacy_completion(prompt, max_tokens, temperature)
+            except Exception:
+                pass
+        return text
 
     def stream(self, prompt: str, max_tokens: int = 1024, temperature: float = 0.7,
                **kwargs) -> Generator[str, None, None]:
